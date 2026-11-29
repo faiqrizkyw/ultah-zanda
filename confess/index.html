@@ -11,8 +11,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<audio id="bgm" src="music.mp3" loop preload="auto" autoplay playsinline></audio>
-<button class="music-btn" id="musicBtn" aria-label="music on/off">♪</button>
 <main class="page black">
   <div class="wrap">
     <h1 class="q">can you wait<br>until <span class="hl">00:00</span>?</h1>
@@ -34,43 +32,6 @@
 <script>
 (function(){
   "use strict";
-  /* ---------- background music ---------- */
-  var bgm = document.getElementById('bgm');
-  var musicBtn = document.getElementById('musicBtn');
-  var musicMuted = false;
-  bgm.volume = 0.5;
-  /* resume from where the last page left off (localStorage survives new tabs) */
-  var MUSIC_KEY = 'confess-music-time';
-  var MUSIC_AT_KEY = 'confess-music-at';
-  bgm.addEventListener('loadedmetadata', function(){
-    try {
-      var savedTime = parseFloat(localStorage.getItem(MUSIC_KEY) || sessionStorage.getItem(MUSIC_KEY) || '0');
-      var savedAt = parseInt(localStorage.getItem(MUSIC_AT_KEY) || sessionStorage.getItem(MUSIC_AT_KEY) || '0', 10);
-      var maxT = (bgm.duration || 0) - 2;
-      if (!isNaN(savedTime) && savedTime > 1 && savedTime < maxT && Date.now() - savedAt < 43200000) bgm.currentTime = savedTime;
-    } catch(e) {}
-  });
-  function saveMusic(){
-    try { localStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); localStorage.setItem(MUSIC_AT_KEY, String(Date.now())); } catch(e) {}
-    try { sessionStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); sessionStorage.setItem(MUSIC_AT_KEY, String(Date.now())); } catch(e) {}
-  }
-  setInterval(saveMusic, 1000);
-  window.addEventListener('pagehide', saveMusic);
-  window.addEventListener('beforeunload', saveMusic);
-  function startMusic(e){
-    if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
-    if (musicMuted) return;
-    if (bgm.paused) bgm.play().catch(function(){});
-  }
-  document.addEventListener('pointerdown', startMusic);
-  document.addEventListener('touchstart', startMusic);
-  document.addEventListener('click', startMusic);
-  startMusic();
-  musicBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if (bgm.paused) { musicMuted = false; bgm.play().catch(function(){}); musicBtn.textContent = '♪'; }
-    else { musicMuted = true; bgm.pause(); musicBtn.textContent = '🔇'; }
-  });
   var TARGET = new Date('2026-11-30T00:00:00+07:00').getTime();
   var timerEl = document.getElementById('timer');
   var overlay = document.getElementById('overlay');
