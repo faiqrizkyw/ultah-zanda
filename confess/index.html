@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto" autoplay playsinline></audio>
 <button class="music-btn" id="musicBtn" aria-label="music on/off">♪</button>
 <main class="page black">
   <div class="wrap">
@@ -44,7 +44,8 @@
   bgm.addEventListener('loadedmetadata', function(){
     try {
       var savedTime = parseFloat(sessionStorage.getItem(MUSIC_KEY) || '0');
-      if (!isNaN(savedTime) && savedTime > 1 && savedTime < 260) bgm.currentTime = savedTime;
+      var maxT = (bgm.duration || 0) - 2;
+      if (!isNaN(savedTime) && savedTime > 1 && savedTime < maxT) bgm.currentTime = savedTime;
     } catch(e) {}
   });
   function saveMusic(){
