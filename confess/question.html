@@ -33,17 +33,20 @@
   var musicBtn = document.getElementById('musicBtn');
   var musicMuted = false;
   bgm.volume = 0.5;
-  /* resume from where the last page left off */
+  /* resume from where the last page left off (localStorage survives new tabs) */
   var MUSIC_KEY = 'confess-music-time';
+  var MUSIC_AT_KEY = 'confess-music-at';
   bgm.addEventListener('loadedmetadata', function(){
     try {
-      var savedTime = parseFloat(sessionStorage.getItem(MUSIC_KEY) || '0');
+      var savedTime = parseFloat(localStorage.getItem(MUSIC_KEY) || sessionStorage.getItem(MUSIC_KEY) || '0');
+      var savedAt = parseInt(localStorage.getItem(MUSIC_AT_KEY) || sessionStorage.getItem(MUSIC_AT_KEY) || '0', 10);
       var maxT = (bgm.duration || 0) - 2;
-      if (!isNaN(savedTime) && savedTime > 1 && savedTime < maxT) bgm.currentTime = savedTime;
+      if (!isNaN(savedTime) && savedTime > 1 && savedTime < maxT && Date.now() - savedAt < 43200000) bgm.currentTime = savedTime;
     } catch(e) {}
   });
   function saveMusic(){
-    try { sessionStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); } catch(e) {}
+    try { localStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); localStorage.setItem(MUSIC_AT_KEY, String(Date.now())); } catch(e) {}
+    try { sessionStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); sessionStorage.setItem(MUSIC_AT_KEY, String(Date.now())); } catch(e) {}
   }
   setInterval(saveMusic, 1000);
   window.addEventListener('pagehide', saveMusic);
