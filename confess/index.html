@@ -39,6 +39,20 @@
   var musicBtn = document.getElementById('musicBtn');
   var musicStarted = false;
   bgm.volume = 0.5;
+  /* resume from where the last page left off */
+  var MUSIC_KEY = 'confess-music-time';
+  bgm.addEventListener('loadedmetadata', function(){
+    try {
+      var savedTime = parseFloat(sessionStorage.getItem(MUSIC_KEY) || '0');
+      if (!isNaN(savedTime) && savedTime > 1 && savedTime < 260) bgm.currentTime = savedTime;
+    } catch(e) {}
+  });
+  function saveMusic(){
+    try { sessionStorage.setItem(MUSIC_KEY, String(bgm.currentTime || 0)); } catch(e) {}
+  }
+  setInterval(saveMusic, 1000);
+  window.addEventListener('pagehide', saveMusic);
+  window.addEventListener('beforeunload', saveMusic);
   function startMusic(e){
     if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
     if (musicStarted) return; musicStarted = true;
