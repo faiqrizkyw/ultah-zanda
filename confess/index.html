@@ -37,7 +37,7 @@
   /* ---------- background music ---------- */
   var bgm = document.getElementById('bgm');
   var musicBtn = document.getElementById('musicBtn');
-  var musicStarted = false;
+  var musicMuted = false;
   bgm.volume = 0.5;
   /* resume from where the last page left off */
   var MUSIC_KEY = 'confess-music-time';
@@ -56,17 +56,17 @@
   window.addEventListener('beforeunload', saveMusic);
   function startMusic(e){
     if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
-    if (musicStarted) return; musicStarted = true;
+    if (musicMuted) return;
     if (bgm.paused) bgm.play().catch(function(){});
   }
   document.addEventListener('pointerdown', startMusic);
   document.addEventListener('touchstart', startMusic);
+  document.addEventListener('click', startMusic);
   startMusic();
   musicBtn.addEventListener('click', function(e){
     e.stopPropagation();
-    musicStarted = true;
-    if (bgm.paused) { bgm.play().catch(function(){}); musicBtn.textContent = '♪'; }
-    else { bgm.pause(); musicBtn.textContent = '🔇'; }
+    if (bgm.paused) { musicMuted = false; bgm.play().catch(function(){}); musicBtn.textContent = '♪'; }
+    else { musicMuted = true; bgm.pause(); musicBtn.textContent = '🔇'; }
   });
   var TARGET = new Date('2026-11-30T00:00:00+07:00').getTime();
   var timerEl = document.getElementById('timer');
