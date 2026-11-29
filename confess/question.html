@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Zanda 🖤</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page romantic" id="page">
+  <div class="wrap">
+    <h2 class="q fade-in">do you want to be<br>my <span class="hl">fucking girlfriend</span><br>eka nur zanda wasty ?</h2>
+    <p class="sub fade-in" style="margin-top:14px">Think carefully&hellip; there is only one right answer. 🖤</p>
+    <div class="btns">
+      <a class="btn btn-yes" href="yes.html">Yes</a>
+      <button class="btn btn-no" id="noFinal">No</button>
+    </div>
+    <div class="taunt" id="taunt"></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var page = document.getElementById('page');
+  var noBtn = document.getElementById('noFinal');
+  var taunt = document.getElementById('taunt');
+  var dodges = 0;
+  var taunts = [
+    'Nope. Try again 😌', 'Too slow 🖤', 'That button is shy.',
+    'You can\u2019t catch it.', 'Just press Yes already 🖤',
+    'It will keep running. Forever.', 'Okay, this is getting silly.',
+    'Yes is right there. Waiting. 🖤'
+  ];
+  function dodge(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    var maxX = Math.max(8, window.innerWidth - w - 8);
+    var maxY = Math.max(8, window.innerHeight - h - 8);
+    var x = 8 + Math.random() * maxX;
+    var y = 8 + Math.random() * maxY;
+    noBtn.classList.add('dodging');
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noBtn.style.transform = 'rotate(' + (Math.random()*40 - 20) + 'deg) scale(' + (1 - Math.min(0.25, dodges*0.02)) + ')';
+    dodges++;
+    taunt.textContent = taunts[Math.min(dodges-1, taunts.length-1)];
+  }
+  noBtn.addEventListener('pointerenter', dodge);
+  noBtn.addEventListener('touchstart', dodge, { passive:false });
+  noBtn.addEventListener('mousedown', dodge);
+  noBtn.addEventListener('click', dodge);
+  noBtn.addEventListener('focus', dodge);
+  var hearts = ['🖤','❤️','💗','💖','💕'];
+  for (var i=0;i<14;i++){
+    var h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = (Math.random()*96) + 'vw';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    h.style.animationDuration = (9 + Math.random()*10) + 's';
+    h.style.animationDelay = (-Math.random()*14) + 's';
+    page.appendChild(h);
+  }
+})();
+</script>
+</body>
+</html>

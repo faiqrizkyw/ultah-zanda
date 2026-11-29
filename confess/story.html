@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Zanda 🖤</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page romantic" id="page">
+  <div class="wrap">
+    <h2 class="q fade-in">It&rsquo;s <span class="hl">00:00</span> 🖤</h2>
+    <p class="sub fade-in" style="margin-top:8px">A few of my favourite pictures of you&hellip;</p>
+    <div class="swipe-hint fade-in" style="margin-top:22px">swipe &rarr;</div>
+    <div class="gallery fade-in">
+      <div class="card"><img src="photos/z1.jpg" alt="Zanda"><div class="cap">that smile 🖤</div></div>
+      <div class="card"><img src="photos/z2.jpg" alt="Zanda"><div class="cap">you, being you</div></div>
+      <div class="card"><img src="photos/z3.jpg" alt="Zanda"><div class="cap">my favourite view</div></div>
+      <div class="card"><img src="photos/z4.jpg" alt="Zanda"><div class="cap">those glasses 🖤</div></div>
+      <div class="card"><img src="photos/z5.jpg" alt="Zanda"><div class="cap">sleepy you</div></div>
+      <div class="card"><img src="photos/z6.jpg" alt="Zanda"><div class="cap">just beautiful</div></div>
+      <div class="card"><img src="photos/z7.jpg" alt="Zanda"><div class="cap">even your thumbs down is cute</div></div>
+    </div>
+    <div class="story fade-in">
+      <p>We met at work.</p>
+      <p>At first, I was just casually chatting with you &mdash; nothing serious.</p>
+      <p>Honestly&hellip; I had my <b>trust issues</b> with you. I wasn&rsquo;t sure about any of this.</p>
+      <p>But day by day, you showed me who you really are. And now&hellip;</p>
+      <p><b>I trust you.</b> I trust you enough to take this to the next level.</p>
+      <p class="sig">&mdash; Faiq 🖤</p>
+    </div>
+    <div class="divider"></div>
+    <h2 class="q fade-in" style="margin-top:26px">do you want<br>to <span class="hl">next</span> ?</h2>
+    <div class="btns">
+      <a class="btn btn-yes" href="question.html">Yes</a>
+      <button class="btn btn-no" id="nextNo">No</button>
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="big-emoji">🖕🖕🖕🖕🖕</div>
+  <div class="tap">tap anywhere to go back</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var page = document.getElementById('page');
+  var overlay = document.getElementById('overlay');
+  overlay.addEventListener('click', function(){ overlay.classList.remove('show'); });
+  document.getElementById('nextNo').addEventListener('click', function(){ overlay.classList.add('show'); });
+  var hearts = ['🖤','❤️','💗','💖','💕'];
+  for (var i=0;i<14;i++){
+    var h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = (Math.random()*96) + 'vw';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    h.style.animationDuration = (9 + Math.random()*10) + 's';
+    h.style.animationDelay = (-Math.random()*14) + 's';
+    page.appendChild(h);
+  }
+})();
+</script>
+</body>
+</html>

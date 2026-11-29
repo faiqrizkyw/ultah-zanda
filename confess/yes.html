@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>She said YES! 🖤</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page romantic" id="page">
+  <div class="wrap">
+    <div class="hearts-row">🖤🖤🖤🖤🖤🖤🖤</div>
+    <h2 class="q surprise-title fade-in" style="margin-top:12px">She said <span class="hl">YES!</span></h2>
+    <p class="surprise-sub fade-in">You&rsquo;re officially my girlfriend now,<br><b>Eka Nur Zanda Wasty</b>.<br>I love you. 🖤🖤🖤</p>
+    <div class="couple fade-in"><img src="photos/z8.jpg" alt="Faiq &amp; Zanda"></div>
+    <div class="vid fade-in">
+      <video src="photos/zanda-video.mp4" autoplay muted loop playsinline controls></video>
+    </div>
+    <div class="hearts-row">🖤🖤🖤🖤🖤🖤🖤</div>
+    <p class="sub fade-in" style="margin-top:18px; font-size:13px; color:rgba(255,255,255,.6)">30 November 2026 &middot; 00:00 &middot; the night it became official 🖤</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var page = document.getElementById('page');
+  var hearts = ['🖤','❤️','💗','💖','💕'];
+  for (var i=0;i<14;i++){
+    var h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = (Math.random()*96) + 'vw';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    h.style.animationDuration = (9 + Math.random()*10) + 's';
+    h.style.animationDelay = (-Math.random()*14) + 's';
+    page.appendChild(h);
+  }
+  function oneHeart(){
+    var el = document.createElement('span');
+    el.className = 'confetti-piece';
+    el.textContent = '🖤';
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.fontSize = (18 + Math.random()*30) + 'px';
+    el.style.animationDuration = (2.6 + Math.random()*2.4) + 's';
+    el.addEventListener('animationend', function(){ el.remove(); });
+    document.body.appendChild(el);
+  }
+  for (var i=0;i<40;i++){ setTimeout(oneHeart, i*60); }
+  var confettiTimer = setInterval(function(){ for (var j=0;j<3;j++) oneHeart(); }, 500);
+  setTimeout(function(){ clearInterval(confettiTimer); }, 20000);
+})();
+</script>
+</body>
+</html>
