@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="musicBtn" aria-label="music on/off">♪</button>
 <main class="page romantic" id="page">
   <div class="wrap">
     <h2 class="q fade-in">do you want to be<br>my <span class="hl">fucking girlfriend</span><br>eka nur zanda wasty ?</h2>
@@ -26,6 +28,25 @@
 <script>
 (function(){
   "use strict";
+  /* ---------- background music ---------- */
+  var bgm = document.getElementById('bgm');
+  var musicBtn = document.getElementById('musicBtn');
+  var musicStarted = false;
+  bgm.volume = 0.5;
+  function startMusic(e){
+    if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+    if (musicStarted) return; musicStarted = true;
+    if (bgm.paused) bgm.play().catch(function(){});
+  }
+  document.addEventListener('pointerdown', startMusic);
+  document.addEventListener('touchstart', startMusic);
+  startMusic();
+  musicBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    musicStarted = true;
+    if (bgm.paused) { bgm.play().catch(function(){}); musicBtn.textContent = '♪'; }
+    else { bgm.pause(); musicBtn.textContent = '🔇'; }
+  });
   var page = document.getElementById('page');
   var noBtn = document.getElementById('noFinal');
   var taunt = document.getElementById('taunt');
